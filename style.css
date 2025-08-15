@@ -1,0 +1,354 @@
+:root {
+    --font-main: 'Inter', sans-serif;
+    --color-primary: #272D38;
+    --color-secondary: #8EADD5;
+    --color-tertiary: #ffffff;
+    --color-fourth: #F6F6F6;
+    --color-fifth: #667085;
+    --gap-section: 150px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--color-primary);
+    background-color: #faf9f6;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    top: -600px;
+    left: -500px;
+    width: 1200px;
+    height: 1200px;
+    background: radial-gradient(circle, rgba(142,173,213,0.5) 0%, transparent 60%);
+    filter: blur(80px);
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    bottom: -1350px;
+    right: -750px;
+    width: 1200px;
+    height: 1200px;
+    background: radial-gradient(circle, rgba(142,173,213,0.5) 0%, transparent 70%);
+    filter: blur(80px);
+    z-index: -1;
+}
+
+.container {
+    width: 70%;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    margin: 50px 0 150px 0;
+}
+
+header p {
+    font-size: 20px;
+    font-weight: bold;
+    margin-right: 50px;
+}
+
+nav > ul{
+    display: flex;
+    justify-content: space-around;
+    font-size: 18px;
+    gap: 50px;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin-bottom: var(--gap-section);
+}
+
+.hero div {
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+    margin-right: 50px;
+    gap: 30px;
+}
+
+.hero img {
+    width: auto;
+    height: auto;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-secondary);
+    width: 167px;
+    height: 48px;
+    border-radius: 10px;
+    border: none;
+    color: var(--color-tertiary);
+    font-weight: bold;
+    font-size: 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    background-color: cornflowerblue;
+    color: var(--color-tertiary);
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.companies {
+    margin-bottom: var(--gap-section);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.companies p {
+    color: var(--color-fifth);
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.companies div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-radius: 8px;
+    background-color: rgba(238, 238, 238, 0.479);
+    height: auto;
+    width: 90%;
+    gap: 10px;
+}
+
+.companies > div > img {
+    max-width: 140px;
+    width: 20%;
+    height: auto;
+}
+
+.companies div img:nth-child(2) {
+    max-width: 121px;
+}
+
+.companies div img:nth-child(3) {
+    max-width: 163px;
+}
+
+.companies div img:nth-child(4) {
+    max-width: 98px;
+}
+
+.brand {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    margin-bottom: var(--gap-section);
+}
+
+.brand div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding-left: 12rem;
+}
+
+.brand img {
+    width: auto;
+    height: auto;
+}
+
+.custome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--gap-section);
+}
+
+.custome div {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding-right: 12rem;
+
+}
+
+.custome img {
+    width: auto;
+    height: auto;
+}
+
+.testimonials {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    margin-bottom: var(--gap-section);
+}
+
+.testimonials > p {
+    font-size: 16px;
+    margin: 10px;
+}
+
+.testimonials > h2 {
+    margin-bottom: 30px;
+}
+
+.cards {
+    display: flex;
+    gap: 20px;
+}
+
+.cards > div {
+    flex: 1;
+    gap: 20px;
+    padding: 40px;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: rgba(238, 238, 238, 0.479);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cards > div:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.cards-prf {
+    font-size: 18px;
+    font-weight: 450;
+}
+
+.cards-text {
+    font-size: 14px;
+    font-weight: lighter;
+}
+
+.last {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px;
+    margin-bottom: var(--gap-section);
+    border-radius: 18px;
+    background-color: rgba(238, 238, 238, 0.479);
+}
+
+.last img {
+    width: auto;
+    height: auto;
+}
+
+.last div {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.hero p, .brand p, .custome p, .last p {
+    line-height: 27.5px;
+}
+
+footer {
+    width: 100%;
+    height: 500px;
+    background-color: rgba(238, 238, 238, 0.479);
+    padding: 40px 0;
+}
+
+.div-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 70%;
+    margin: 0 auto;
+    gap: 200px;
+    flex-wrap: wrap;
+}
+
+.div-footer ul {
+    flex: 1;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    min-width: 150px;
+}
+
+.div-footer ul > li{
+    margin-bottom: 20px;
+}
+
+.div-footer ul li:first-child {
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 80px;
+    margin-bottom: 40px;
+}
+
+.div-footer ul li a {
+    font-size: 16px;
+    font-weight: lighter;
+}
+
+footer > p {
+    margin: 120px auto 0;
+    font-size: 16px;
+    text-align: center;
+    font-weight: lighter;
+}
+
+h1 {
+    font-size: 64px;
+}
+
+h2 {
+    font-size: 48px;
+}
+
+a {
+    color: inherit;
+}
+
+a:hover {
+    color: cornflowerblue;
+}
+
+.arrow {
+    transition: transform 0.3s ease;
+    transform-origin: left center;
+}
+
+.arrow:hover {
+    transform: scale(1.2);
+}
+
+p {
+    font-size: 16px;
+}

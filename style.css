@@ -1,10 +1,10 @@
 :root {
     --font-main: 'Inter', sans-serif;
-    --color-primary: #272D38;
-    --color-secondary: #8EADD5;
-    --color-tertiary: #ffffff;
-    --color-fourth: #F6F6F6;
-    --color-fifth: #667085;
+    --color-fonts: #272D38;
+    --color-btn: #8EADD5;
+    --color-white: #ffffff;
+    --color-cards: #667085;
+    --color-back: #faf9f6;
     --gap-section: 150px;
 }
 
@@ -18,33 +18,37 @@
 
 body {
     font-family: var(--font-main);
-    color: var(--color-primary);
-    background-color: #faf9f6;
+    color: var(--color-fonts);
+    background-color: var(--color-back);
     overflow-x: hidden;
+    min-width: 325px;
 }
 
-body::before {
-    content: "";
-    position: absolute;
-    top: -600px;
-    left: -500px;
-    width: 1200px;
-    height: 1200px;
-    background: radial-gradient(circle, rgba(142,173,213,0.5) 0%, transparent 60%);
-    filter: blur(80px);
-    z-index: -1;
-}
-
+body::before,
 body::after {
     content: "";
     position: absolute;
-    bottom: -1350px;
-    right: -750px;
-    width: 1200px;
-    height: 1200px;
-    background: radial-gradient(circle, rgba(142,173,213,0.5) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(142, 173, 213, 0.5) 0%, transparent 60%);
     filter: blur(80px);
     z-index: -1;
+    pointer-events: none;
+    max-width: 100vw; 
+    max-height: 100vh;
+}
+
+body::before {
+    top: -40vh;
+    left: -30vw;
+    width: 80vw;
+    height: 80vw;
+}
+
+body::after {
+    bottom: -150vh;
+    left: -50vw;
+    width: 90vw;
+    height: 90vw;
+    background: radial-gradient(circle, rgba(142, 173, 213, 0.5) 0%, transparent 70%);
 }
 
 .container {
@@ -55,26 +59,91 @@ body::after {
 header {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     margin: 50px 0 150px 0;
 }
 
-header p {
+header h2 a {
+    display: flex;
+    align-items: center;
     font-size: 20px;
     font-weight: bold;
     margin-right: 50px;
+    margin-bottom: 10px;
+    margin-top: 8px;
+    opacity: 0.80;
+    transition: opacity 0.3s ease;
 }
 
-nav > ul{
+header h2 a:hover {
+    opacity: 1;
+    color: var(--color-fonts);
+}
+
+header h2:nth-child(2) {
+    display: none;
+}
+
+.menu {
+    display: none;
+}
+
+.menu ul li > a {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu li > a:hover {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.10);
+    transform: scale(1.05);
+}
+
+.menu-2 > ul {
     display: flex;
     justify-content: space-around;
     font-size: 18px;
     gap: 50px;
 }
 
+.menu-2 ul li > a {
+    opacity: 0.8;
+    font-size: 18px;
+    transition: opacity 0.3s ease;
+}
+
+.menu-2 ul li > a:hover {
+    opacity: 1;
+}
+
+.menu-checkbox, .menu-label {
+    display: none;
+}
+
+.open-icon > img {
+    width: 30px;
+    opacity: 0.8;
+    transition: transform 0.3s ease;
+}
+
+.open-icon img:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.close-icon > img {
+    width: 30px;
+    opacity: 0.8;
+    transition: transform 0.3s ease;
+}
+
+.close-icon img:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
 .hero {
     display: flex;
     align-items: center;
-    justify-content: space-around;
+    justify-content: space-between;
     margin-bottom: var(--gap-section);
 }
 
@@ -86,11 +155,6 @@ nav > ul{
     gap: 30px;
 }
 
-.hero img {
-    width: auto;
-    height: auto;
-}
-
 .hero p {
     font-size: 18px;
 }
@@ -99,22 +163,21 @@ nav > ul{
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--color-secondary);
+    background-color: var(--color-btn);
     width: 167px;
     height: 48px;
     border-radius: 10px;
     border: none;
-    color: var(--color-tertiary);
+    color: var(--color-white);
     font-weight: bold;
     font-size: 1rem;
     text-align: center;
-    cursor: pointer;
     transition: background-color 0.3s, transform 0.2s ease, box-shadow 0.3s ease;
 }
 
 .btn:hover {
     background-color: cornflowerblue;
-    color: var(--color-tertiary);
+    color: var(--color-white);
     transform: scale(1.05);
     box-shadow: 0 8px 20px rgba(0,0,0,0.15);
 }
@@ -127,8 +190,7 @@ nav > ul{
 }
 
 .companies p {
-    color: var(--color-fifth);
-    font-size: 16px;
+    color: var(--color-cards);
     margin-bottom: 15px;
 }
 
@@ -141,13 +203,12 @@ nav > ul{
     background-color: rgba(238, 238, 238, 0.479);
     height: auto;
     width: 90%;
-    gap: 10px;
+    gap: 20px;
 }
 
 .companies > div > img {
     max-width: 140px;
     width: 20%;
-    height: auto;
 }
 
 .companies div img:nth-child(2) {
@@ -174,32 +235,44 @@ nav > ul{
     display: flex;
     flex-direction: column;
     gap: 30px;
-    padding-left: 12rem;
-}
-
-.brand img {
-    width: auto;
-    height: auto;
+    padding-left: 8rem;
 }
 
 .custome {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: var(--gap-section);
+    margin-bottom: var(--gap-section);  
 }
 
 .custome div {
     display: flex;
     flex-direction: column;
     gap: 30px;
-    padding-right: 12rem;
-
+    padding-right: 8rem;
 }
 
-.custome img {
-    width: auto;
-    height: auto;
+.arrow {
+    width: 24px;
+    transition: transform 0.3s ease;
+    transform-origin: left center;
+}
+
+.arrow:hover {
+    transform: scale(1.25);
+}
+
+.arrow > img {
+    opacity: 0.8;
+    width: 24px;
+}
+
+.arrow img:hover  {
+    opacity: 1;
+}
+
+.arrow-ab {
+    display: none;
 }
 
 .testimonials {
@@ -209,13 +282,16 @@ nav > ul{
     margin-bottom: var(--gap-section);
 }
 
-.testimonials > p {
+.testimonials > h2 {
     font-size: 16px;
     margin: 10px;
+    font-weight: 400;
 }
 
-.testimonials > h2 {
+.testimonials > p {
+    font-size: 48px;
     margin-bottom: 30px;
+    font-weight: bold;
 }
 
 .cards {
@@ -244,6 +320,8 @@ nav > ul{
 .cards-prf {
     font-size: 18px;
     font-weight: 450;
+    margin-top: -10px;
+    margin-bottom: 10px;
 }
 
 .cards-text {
@@ -251,7 +329,7 @@ nav > ul{
     font-weight: lighter;
 }
 
-.last {
+.contact {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -261,18 +339,14 @@ nav > ul{
     background-color: rgba(238, 238, 238, 0.479);
 }
 
-.last img {
-    width: auto;
-    height: auto;
-}
-
-.last div {
+.contact div {
     display: flex;
     flex-direction: column;
     gap: 30px;
+    margin-left: 20px;
 }
 
-.hero p, .brand p, .custome p, .last p {
+.hero p, .brand p, .custome p, .contact p {
     line-height: 27.5px;
 }
 
@@ -286,10 +360,9 @@ footer {
 .div-footer {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    text-align: center;
     width: 70%;
     margin: 0 auto;
-    gap: 200px;
     flex-wrap: wrap;
 }
 
@@ -301,7 +374,7 @@ footer {
     min-width: 150px;
 }
 
-.div-footer ul > li{
+.div-footer ul > li {
     margin-bottom: 20px;
 }
 
@@ -313,13 +386,11 @@ footer {
 }
 
 .div-footer ul li a {
-    font-size: 16px;
     font-weight: lighter;
 }
 
 footer > p {
     margin: 120px auto 0;
-    font-size: 16px;
     text-align: center;
     font-weight: lighter;
 }
@@ -336,19 +407,321 @@ a {
     color: inherit;
 }
 
+a, p {
+    font-size: 16px;
+}
+
 a:hover {
     color: cornflowerblue;
 }
 
-.arrow {
-    transition: transform 0.3s ease;
-    transform-origin: left center;
+@media (max-width: 1275px) {
+    .container {
+        width: 85%;
+    }
 }
 
-.arrow:hover {
-    transform: scale(1.2);
+@media (max-width: 1050px) {
+    header {
+        margin: 50px 0 120px 0;
+        padding: 0 20px 0 20px;
+    }
+
+    .hero {
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+    }
+
+    .brand, .custome {
+        flex-direction: column;
+        padding: 0;
+        gap: 40px;
+        text-align: center;
+    }
+
+    .brand div, .custome div {
+        padding: 0;
+    }
+
+    .brand img {
+        order: 2;
+    }
+
+    .arrow-de {
+        display: none;
+    }
+
+    .arrow-iz {
+        display: none;
+    }
+
+    .arrow-ab {
+        display: block;
+    }
+
+    .arrow-ab {
+        transition: transform 0.3s ease;
+        transform-origin: center;
+    }
+
+    .cards {
+        flex-direction: column;
+    }
+
+    .contact {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 30px;
+    }
+
+    header h2 {
+        margin-right: 0;
+    }
+
+    .hero div, 
+    .brand div, 
+    .custome div, 
+    .contact div {
+        margin-right: 0;
+        margin-left: 0;
+        padding-right: 0;
+        align-items: center;
+    }
+    
+    .menu {
+        display: flex;
+        flex-direction: column;
+        background: transparent;
+        backdrop-filter: blur(10px);
+        position: fixed;
+        top: 0px;
+        right: 0px;
+        width: 35%;
+        height: 110vh;
+        padding: 1rem 0.5rem;
+        box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+        z-index: 1;
+        transform: translateX(100%);
+        transition: transform 0.5s ease;
+        overflow: hidden;
+        overscroll-behavior: contain;
+    }
+
+    .menu img {
+        margin-top: 18px;
+    }
+
+    .menu-label {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    .menu li {
+        display: flex;
+        justify-content: center;
+        gap: 0;
+        text-align: center;
+    }
+
+    .menu a {
+        background: rgba(238, 238, 238, 0.623);
+        width: 90%; 
+        padding: 8px 12px;
+        border-radius: 12px;
+        margin-top: 40px;
+        font-weight: bold;
+    }
+
+    .menu-checkbox:checked ~ .menu {
+        display: flex;
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+    }
+
+    #menu-toggle:checked ~ .open-icon {
+        display: none;
+    }
+
+    #menu-toggle:checked ~ .menu .close-icon {
+        display: block;
+    }
+
+    .menu-2 {
+        display: none;
+    }
+
+    .menu-label.open-icon {
+        display: inline-block;
+    }
+
+    .menu .close-icon {
+        margin: 20px auto  0 auto;
+    }
+
+    .menu-checkbox:checked ~ .open-icon {
+        display: none;
+    }
+
+    .close-icon {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .menu-checkbox:checked ~ .menu .close-icon {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .testimonials > p {
+        font-size: 36px;
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+
+    h2 {
+        font-size: 36px;
+    }
+
+    body.menu-open {
+        overflow: hidden;
+        height: 100vh;
+    }
 }
 
-p {
-    font-size: 16px;
+@media (max-width: 875px) {
+    .color {
+        content: "";
+        position: absolute;
+        background: radial-gradient(circle, rgba(142, 173, 213, 0.6) 0%, transparent 50%);
+        filter: blur(80px);
+        z-index: -1;
+        pointer-events: none;
+        top: -20vh;
+        left: -55vw;
+        width: 500px;
+        height: 500px
+    }
+
+    footer {
+        height: auto;
+    }
+
+    footer > p {
+        margin-top: 40px;
+    }
+
+    .div-footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        margin-top: 50px;
+    }
+
+    .div-footer ul {
+        text-align: center;
+    }
+
+    .div-footer ul li:first-child {
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+    .text {
+        display: flex;
+        justify-content: center;
+        width: 200px;
+        margin: 0 auto 0 auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        width: 90%;
+    }
+
+    header {
+        margin-bottom: 80px;
+    }
+
+    header h2 a {
+        font-size: 16px;
+    }
+
+    header h2:nth-child(2) {
+        display: block;
+    }
+
+    header h2:nth-child(1) {
+        display: none;
+    }
+
+    .menu li a {
+        font-size: 12px;
+    }
+
+    .open-icon > img {
+        width: 28px;
+        margin-top: 1px;
+    }
+
+    .close-icon > img {
+        width: 28px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .companies div img:nth-child(4) {
+        max-width: 52px;
+    }
+
+    .testimonials h2 {
+        font-size: 14px;
+    }
+
+    .testimonials > p {
+        font-size: 32px;
+    }
+
+    .cards .cards-prf {
+        font-size: 18px;
+    }
+
+    .hero p,
+    .brand p,
+    .custome p,
+    .contact p {
+        font-size: 16px;
+    }
+
+    .hero img,
+    .brand img,
+    .custome img,
+    .contact img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .companies, .hero, .brand, .custome , .contact  {
+        margin-bottom: 100px;
+    }
+
+    h1 {
+        font-size: 40px;
+    }
+
+    h2 {
+        font-size: 32px;
+    }
+
+    p {
+        font-size: 14px;
+    }
 }

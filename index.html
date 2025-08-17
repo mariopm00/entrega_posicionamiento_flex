@@ -5,119 +5,190 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Agencia digital especializada en desarrollo web, branding y diseño.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-    <link rel="shortcut icon" href="assets/boton-de-inicio.webp" type="image/x-icon">
+    <link rel="shortcut icon" href="assets/favicon/favicon.webp" type="image/x-icon">
     <link rel="stylesheet" href="style.css">
     <title>Proyecto Posicionamiento Flex</title>
 </head>
 <body>
     <div class="container">
     <header class="header">
-        <p>DIGITAL AGENCY</p>
+        <h2>
+            <a href="index.html">DIGITAL AGENCY</a>
+        </h2>
+        <h2>
+            <a href="index.html">Digital Agency</a>
+        </h2>
         <nav>
-            <ul class="navbar">
-                <li><a href="#">home</a></li>
-                <li><a href="#about">about</a></li>
-                <li><a href="#testimonials">testimonials</a></li>
-                <li><a href="#contact">contact</a></li>
-            </ul>
+            <input type="checkbox" id="menu-toggle" class="menu-checkbox">
+            <label for="menu-toggle" class="menu-label open-icon">
+                <img src="assets/interactivos/menu.webp" alt="Icono menú" title="Abrir menú">
+            </label>
+            <div class="menu">
+                <label for="menu-toggle" class="menu-label close-icon">
+                    <img src="assets/interactivos/menu.webp" alt="Cerrar menú">
+                </label>
+                <ul>
+                    <li>
+                        <a href="#">Home</a>
+                    </li>
+                    <li>
+                        <a href="#about">About</a>
+                    </li>
+                    <li>
+                        <a href="#testimonials">Testimonials</a>
+                    </li>
+                    <li>
+                        <a href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="menu-2">
+                <ul>
+                    <li>
+                        <a href="#">home</a>
+                    </li>
+                    <li>
+                        <a href="#about">about</a>
+                    </li>
+                    <li>
+                        <a href="#testimonials">testimonials</a>
+                    </li>
+                    <li>
+                        <a href="#contact">contact</a>
+                    </li>
+                </ul>
+            </div>
         </nav>
     </header>
     <main>
         <section class="hero">
             <div>
-            <h1>Building Digital Products, Brands & Experience</h1>
-            <p>Digital Agency Is Your Online Team Management Tool That Easy And Prompt</p>
-            <a href="index.html" class="btn">CONTACT US</a>
+                <h1>Building Digital Products, Brands & Experience</h1>
+                <p>Digital Agency Is Your Online Team Management Tool That Easy And Prompt</p>
+                <a href="#contact" class="btn">CONTACT US</a>
             </div>
-            <img src="assets/business-people-discussing-business-idea.png" alt="Dos personas resolviendo un problema frente a un ordenador">
+            <img src="assets/fondos/business-people-discussing-business-idea.png" alt="Dos personas resolviendo un problema frente a un ordenador">
         </section>
-        <section class="companies"  id="about">
-        <p>Trusted By 4,000+ Companies</p>
-        <div class="brand-div">
-            <img src="assets/Company logo.png" alt="Logo de Spotify">
-            <img src="assets/Company logo-1.png" alt="Logo de Slack">
-            <img src="assets/Company logo-2.png" alt="Logo de Dropbox">
-            <img src="assets/Company logo4.png" alt="Logo de Zoom">
-        </div>
+        <section class="companies" id="about">
+            <p>Trusted By 4,000+ Companies</p>
+            <div>
+                <img src="assets/logos/Company logo.png" alt="Logo de Spotify">
+                <img src="assets/logos/Company logo-2.png" alt="Logo de Slack">
+                <img src="assets/logos/Company logo-3.png" alt="Logo de Dropbox">
+                <img src="assets/logos/Company logo-4.png" alt="Logo de Zoom">
+            </div>
         </section>
         <section class="brand">
-            <img src="assets/designer-team-working-on-creative-design.png" alt="Dos personas cargando un lápiz">
+            <img src="assets/fondos/designer-team-working-on-creative-design.png" alt="Dos personas cargando un lápiz">
             <div>
                 <h2>Branding & Design System</h2>
                 <p>Commonly Used In The Graphic, Print & Publishing Industries for Previewing Visual Layout And Mockups</p>
-                <a class="arrow" href="index.html"><img src="assets/Arrow izq.png" alt="Flecha hacia dirección izquierda"></a>
+                <a class="arrow arrow-iz" href="#">
+                    <img src="assets/interactivos/fecha-iz.webp" alt="Flecha hacia dirección izquierda">
+                </a>
+                <a class="arrow arrow-ab" href="#">
+                    <img src="assets/interactivos/flecha-ab.webp" alt="Flecha hacia dirección derecha">
+                </a>
             </div>
         </section>
+        <div class="color"></div>
         <section class="custome">
             <div>
                 <h2>Custome & Plugin Development</h2>
                 <p>Commonly Used In The Graphic, Print & Publishing Industries for Previewing Visual Layout And Mockups</p>
-                <a class="arrow" href="index.html"><img src="assets/Arrow der.png" alt="Flecha hacia dirección derecha"></a>
+                <a class="arrow arrow-de" href="#">
+                    <img src="assets/interactivos/flecha-de.webp" alt="Flecha hacia dirección derecha">
+                </a>
+                <a class="arrow arrow-ab" href="#">
+                    <img src="assets/interactivos/flecha-ab.webp" alt="Flecha hacia dirección derecha">
+                </a>
             </div>
-            <img src="assets/businessman-analyzing-data.png" alt="Persona analizando datos con gráficos">
+            <img src="assets/fondos/businessman-analyzing-data.png" alt="Persona analizando datos con gráficos">
         </section>
         <section class="testimonials" id="testimonials">
-            <p>Testimonials</p>
-            <h2>Read What Other Have to Say</h2>
+            <h2>TESTIMONIALS</h2>
+            <p>Read What Other Have to Say</p>
             <div class="cards">
-            <div>
-                <img src="assets/western-man-4975942-4159828 1.png" alt="Persona dando testimonio 1">
-                <p class="cards-prf">Andrew Rathore</p>
-                <p class="cards-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc ullamcorper scelerisque mi, in malesuada felis malesuada vel. </p>
-            </div>
-            <div>
-                <img src="assets/western-man-4975942-4159828 2.png" alt="Persona dando testimonio 2">
-                <p class="cards-name">Andrew Rathore</p>
-                <p class="cards-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc ullamcorper scelerisque mi, in malesuada felis malesuada vel. </p>
-            </div>
-            <div>
-                <img src="assets/western-man-4975942-4159828 3.png" alt="Persona dando testimonio 3">
-                <p class="cards-prf">Andrew Rathore</p>
-                <p class="cards-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc ullamcorper scelerisque mi, in malesuada felis malesuada vel. </p>
-            </div>
+                <div>
+                    <img src="assets/fondos/western-man-4975942-4159828 1.png" alt="Persona dando testimonio 1">
+                    <h3 class="cards-prf">Andrew Rathore</h3>
+                    <p class="cards-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc ullamcorper scelerisque mi, in malesuada felis malesuada vel. </p>
+                </div>
+                <div>
+                    <img src="assets/fondos/western-man-4975942-4159828 2.png" alt="Persona dando testimonio 2">
+                    <h3 class="cards-prf">Vera Duncan</h3>
+                    <p class="cards-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc ullamcorper scelerisque mi, in malesuada felis malesuada vel. </p>
+                </div>
+                <div>
+                    <img src="assets/fondos/western-man-4975942-4159828 3.png" alt="Persona dando testimonio 3">
+                    <h3 class="cards-prf">Mark Smith</h3>
+                    <p class="cards-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc ullamcorper scelerisque mi, in malesuada felis malesuada vel. </p>
+                </div>
             </div>
         </section>
-        <section class="last" id="contact">
-            <img src="assets/customer-support.png" alt="Persona de soporte técnico frente al ordenador">
+        <section class="contact" id="contact">
+            <img src="assets/fondos/customer-support.png" alt="Persona de soporte técnico frente al ordenador">
             <div>
-            <h2>Be a part of the next big thing</h2>
-            <p>We work with Brans, Startups, to SMEs.
-                Colaborate for more impact and growth
-            </p>
-            <a href="index.html" class="btn">CONTACT US</a>
+                <h2>Be a part of the next big thing</h2>
+                <p>We work with Brans, Startups, to SMEs. Colaborate for more impact and growth</p>
+                <a href="#" class="btn">CONTACT US</a>
             </div>
         </section>
     </main>
     </div>
     <footer>
         <div class="div-footer">
-        <ul>
-            <li>Digital Agency</li>
-            <li>
-                <a href="#">Building Digital Products, Brands & Experience</a>
-            </li>
-        </ul>
-        <ul>
-            <li>Resources</li>
-            <li><a href="#">Guides</a></li>
-            <li><a href="#">Blog</a></li>
-            <li><a href="#">Customer Stories</a></li>
-            <li><a href="#">Glossery</a></li>
-        </ul>
-        <ul>
-            <li>Company</li>
-            <li><a href="#">About Us</a></li>
-            <li><a href="#">Careers</a></li>
-            <li><a href="#">Partners</a></li>
-            <li><a href="#">Contact Us</a></li>
-        </ul>
-        <ul>
-            <li>Social Media</li>
-            <li><a href="#">LinkedIn</a></li>
-            <li><a href="#">Facebook</a></li>
-            <li><a href="#">Instagram</a></li>
-            <li><a href="#">Twitter</a></li>
-        </ul>
+            <ul>
+                <li>Digital Agency</li>
+                <li class="text">
+                    <a href="#">Building Digital Products, Brands & Experience</a>
+                </li>
+            </ul>
+            <ul>
+                <li>Resources</li>
+                <li>
+                    <a href="#">Guides</a>
+                </li>
+                <li>
+                    <a href="#">Blog</a>
+                </li>
+                <li>
+                    <a href="#">Customer Stories</a>
+                </li>
+                <li>
+                    <a href="#">Glossery</a>
+                </li>
+            </ul>
+            <ul>
+                <li>Company</li>
+                <li>
+                    <a href="#">About Us</a>
+                </li>
+                <li>
+                    <a href="#">Careers</a>
+                </li>
+                <li>
+                    <a href="#">Partners</a>
+                </li>
+                <li>
+                    <a href="#">Contact Us</a>
+                </li>
+            </ul>
+            <ul>
+                <li>Social Media</li>
+                <li>
+                    <a href="#">LinkedIn</a>
+                </li>
+                <li>
+                    <a href="#">Facebook</a>
+                </li>
+                <li>
+                    <a href="#">Instagram</a>
+                </li>
+                <li>
+                    <a href="#">Twitter</a>
+                </li>
+            </ul>
         </div>
         <p>© Matheus. Todos os direitos reservados</p>
     </footer>
